@@ -1,0 +1,32 @@
+{
+  "name": "@stroomscout/cli",
+  "version": "1.0.1",
+  "description": "Search Dutch home batteries, compare prices per kWh and check specifications from the terminal.",
+  "keywords": [
+    "stroomscout",
+    "cli",
+    "thuisbatterij",
+    "home-battery",
+    "energy-storage",
+    "price-comparison",
+    "netherlands"
+  ],
+  "homepage": "https://stroomscout.nl/developers#cli",
+  "bugs": {
+    "email": "mail@techbybuild.com"
+  },
+  "author": "Tech by Build (https://techbybuild.com)",
+  "license": "CC-BY-4.0",
+  "bin": {
+    "stroomscout": "stroomscout.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "stroomscout.mjs"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

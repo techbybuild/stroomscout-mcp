@@ -1,0 +1,35 @@
+{
+  "name": "@stroomscout/mcp",
+  "version": "1.0.0",
+  "description": "Connect MCP clients to Stroomscout for Dutch home battery prices, capacity, power limits and specifications.",
+  "keywords": [
+    "stroomscout",
+    "mcp",
+    "model-context-protocol",
+    "stdio",
+    "thuisbatterij",
+    "home-battery",
+    "energy-storage",
+    "price-comparison",
+    "netherlands"
+  ],
+  "homepage": "https://stroomscout.nl/developers#mcp",
+  "bugs": {
+    "email": "mail@techbybuild.com"
+  },
+  "author": "Tech by Build (https://techbybuild.com)",
+  "license": "CC-BY-4.0",
+  "bin": {
+    "stroomscout-mcp": "stroomscout-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "stroomscout-mcp.mjs"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "mcpName": "io.github.techbybuild/stroomscout-mcp"
+}
