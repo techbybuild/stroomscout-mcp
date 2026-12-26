@@ -26,14 +26,22 @@ async function main() {
     process.stdout.write(help)
     return
   }
-  if (!commands.includes(command)) throw new Error(english ? `Unknown command: ${command}. Use --help.` : `Onbekende opdracht: ${command}. Gebruik --help.`)
+  if (!commands.includes(command))
+    throw new Error(
+      english ? `Unknown command: ${command}. Use --help.` : `Onbekende opdracht: ${command}. Gebruik --help.`,
+    )
   const url = new URL(
     `${values.sandbox ? '/sandbox' : ''}/api/v1/${command}`,
     process.env.STROOMSCOUT_URL ?? 'https://stroomscout.nl',
   )
   for (const parameter of parameters) {
     const equals = parameter.indexOf('=')
-    if (equals <= 0) throw new Error(english ? `Use name=value for query parameters: ${parameter}` : `Gebruik naam=waarde voor queryparameters: ${parameter}`)
+    if (equals <= 0)
+      throw new Error(
+        english
+          ? `Use name=value for query parameters: ${parameter}`
+          : `Gebruik naam=waarde voor queryparameters: ${parameter}`,
+      )
     url.searchParams.append(parameter.slice(0, equals), parameter.slice(equals + 1))
   }
   const response = await fetch(url, {
