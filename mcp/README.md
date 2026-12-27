@@ -1,5 +1,7 @@
 # Stroomscout MCP
 
+[![techbybuild/stroomscout-mcp MCP server](https://glama.ai/mcp/servers/techbybuild/stroomscout-mcp/badges/score.svg)](https://glama.ai/mcp/servers/techbybuild/stroomscout-mcp)
+
 Give your AI assistant access to [Stroomscout](https://stroomscout.nl), a Dutch comparison site for home batteries. Search for plug-in and permanently installed systems, compare prices per kWh, and check power limits, backup power and Home Assistant support.
 
 - Two read-only tools, with no API key or account required
