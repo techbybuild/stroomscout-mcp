@@ -37,7 +37,7 @@ Restart your client and check that both tools appear. Choose one connection meth
 
 | Tool | Arguments | What it returns |
 | --- | --- | --- |
-| `zoek_thuisbatterijen` | Optional `zoekterm` | Search by brand, model or type. Use `stekker` for plug-in batteries or `vast` for installed systems. Omit the query to list all checked models. |
+| `zoek_thuisbatterijen` | Optional `zoekterm` | Search by brand, model or type. Use `stekker` for plug-in batteries or `vast` for installed systems. Returns up to 25 checked models. If `ingekort` is true, narrow the query by brand or model. |
 | `model_details` | Required `slug` from a search result | Capacity, price, price per kWh, power limits, warranty, battery chemistry, backup power, Home Assistant support and a source link. |
 
 Tool names and result fields are in Dutch. For example, call `zoek_thuisbatterijen` with `{"zoekterm":"stekker"}`, then pass the exact `slug` of a matching battery to `model_details`.
@@ -52,7 +52,7 @@ Tool names and result fields are in Dutch. For example, call `zoek_thuisbatterij
 
 Check `prijs_soort` before comparing amounts. A `winkelprijs` is a shop price, a `richtprijs` is an estimate including installation, and `excl-installatie` excludes installation. A value of `null` means unknown. Include the check date (`gecontroleerd`) and model link (`url`) when quoting a price.
 
-The server allows 60 requests per minute per IP address. If you receive HTTP 429, wait the number of seconds in `Retry-After` before trying again.
+The server allows 60 requests per minute per IP address. REST and MCP share 600 points per hour per IP for live catalog queries. Each search uses 25 points and each detail lookup uses 3. If you receive HTTP 429, wait the number of seconds in `Retry-After` before trying again.
 
 ## Links and open data
 
@@ -65,6 +65,6 @@ The server allows 60 requests per minute per IP address. If you receive HTTP 429
 
 The Stroomscout MCP bridge and documentation are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Credit [Tech by Build](https://techbybuild.com) for the bridge.
 
-The home battery dataset is also available under CC BY 4.0. When reusing the figures, credit [Stroomscout.nl](https://stroomscout.nl/cijfers), link to the license and indicate any changes.
+The aggregate market figures by battery type are available under CC BY 4.0. All rights are reserved for new editions of the detailed model catalog. Earlier CC BY 4.0 grants remain in effect. When reusing the figures, credit [Stroomscout.nl](https://stroomscout.nl/cijfers), link to the license and indicate any changes.
 
 Example attribution: [Stroomscout.nl, Thuisbatterijen in cijfers](https://stroomscout.nl/cijfers), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Filtered to plug-in batteries.

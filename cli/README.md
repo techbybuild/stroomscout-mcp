@@ -28,7 +28,7 @@ The example returns a 2 kWh battery with a fictional price of €800 (€400/kWh
 
 | Command | Parameters | Result |
 | --- | --- | --- |
-| `modellen` | Optional `zoekterm` | An object with a `modellen` array. Search by brand, model or type. Omit the query to list all models with checked specifications. |
+| `modellen` | Optional `zoekterm` | An object with a `modellen` array. Search by brand, model or type. Returns up to 25 checked models. If `ingekort` is true, narrow the query by brand or model. |
 | `model` | Required `slug` | One model with prices, power limits, warranty, battery chemistry, integration support and a source URL. |
 
 Pass parameters as `name=value`. Run `stroomscout --help` for the command list. Commands and JSON field names are in Dutch.
@@ -64,7 +64,7 @@ stroomscout --sandbox model slug=demo-vast
 
 Check `prijs_soort` before comparing prices. A `winkelprijs` is a shop price, a `richtprijs` is an estimate including installation, and `excl-installatie` excludes installation. A missing value (`null`) is unknown. Use `gecontroleerd` for the check date and follow `url` to verify the current offer.
 
-The API allows 60 requests per minute per IP address. On HTTP 429, wait the number of seconds shown in `Retry-After` before retrying.
+The API allows 60 requests per minute per IP address. REST and MCP share 600 points per hour per IP for live catalog queries. Each search uses 25 points and each detail lookup uses 3. On HTTP 429, wait the number of seconds shown in `Retry-After` before retrying.
 
 ## Connect an MCP client
 
@@ -80,6 +80,6 @@ Connect to `https://stroomscout.nl/mcp` over Streamable HTTP. Use `zoek_thuisbat
 
 The Stroomscout CLI and documentation are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Credit [Tech by Build](https://techbybuild.com) for the CLI.
 
-The home battery dataset is also available under CC BY 4.0. When reusing the figures, credit [Stroomscout.nl](https://stroomscout.nl/cijfers), link to the license and indicate any changes.
+The aggregate market figures by battery type are available under CC BY 4.0. All rights are reserved for new editions of the detailed model catalog. Earlier CC BY 4.0 grants remain in effect. When reusing the figures, credit [Stroomscout.nl](https://stroomscout.nl/cijfers), link to the license and indicate any changes.
 
 Example attribution: [Stroomscout.nl, Thuisbatterijen in cijfers](https://stroomscout.nl/cijfers), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Filtered to plug-in batteries.
