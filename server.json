@@ -8,13 +8,13 @@
     "url": "https://github.com/techbybuild/stroomscout-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "remotes": [{ "type": "streamable-http", "url": "https://stroomscout.nl/mcp" }],
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@stroomscout/mcp",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "transport": { "type": "stdio" }
     }
   ],

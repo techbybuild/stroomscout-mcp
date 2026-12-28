@@ -1,6 +1,6 @@
 {
   "name": "@stroomscout/cli",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Search Dutch home batteries, compare prices per kWh and check specifications from the terminal.",
   "keywords": [
     "stroomscout",

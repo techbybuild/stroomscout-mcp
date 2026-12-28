@@ -1,6 +1,6 @@
 {
   "name": "@stroomscout/mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connect MCP clients to Stroomscout for Dutch home battery prices, capacity, power limits and specifications.",
   "keywords": [
     "stroomscout",
